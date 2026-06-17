@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Advanced CSS3 &amp; Responsive Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="dark"]{
+    --bg:#0b0e14; --bg-raised:#11151c; --ink:#e8e6e1; --ink-dim:#9aa1ad;
+    --accent:#f2a65a; --accent-2:#3fb8af; --line:rgba(255,255,255,.09); --comment:#5b6472;
+    --shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f4ec; --bg-raised:#ffffff; --ink:#1b1f27; --ink-dim:#5c6370;
+    --accent:#c97829; --accent-2:#1b8077; --line:rgba(0,0,0,.08); --comment:#9a8f7d;
+    --shadow:0 18px 40px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif;
+    line-height:1.6; transition:background-color .35s ease, color .35s ease;
+    counter-reset:line;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent); color:var(--bg);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  h1,h2,h3,.mono{font-family:'JetBrains Mono',monospace;}
+  .section-title{font-size:.95rem; letter-spacing:.04em; color:var(--ink-dim); margin-bottom:1.75rem; text-transform:lowercase;}
+  .section-title span{color:var(--comment);}
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 1.5rem;}
+
+  header,section,footer{position:relative; counter-increment:line;}
+  header::before,section::before,footer::before{
+    content: counter(line, decimal-leading-zero);
+    font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--comment);
+    position:absolute; left:.5rem; top:2.25rem; display:none;
+  }
+
+  .site-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.25rem 1.5rem; border-bottom:1px solid var(--line);
+    position:sticky; top:0; background:var(--bg); z-index:10;
+  }
+  .brand{display:flex; align-items:center; gap:.5rem; font-weight:600;}
+  .brand-mark{color:var(--accent);}
+  .primary-nav{display:none; gap:1.75rem; font-size:.9rem; color:var(--ink-dim);}
+  .primary-nav a:hover{color:var(--accent);}
+
+  .theme-toggle{
+    display:flex; align-items:center; gap:.5rem; background:none; border:1px solid var(--line);
+    border-radius:999px; padding:.35rem .75rem; cursor:pointer; color:var(--ink); font-size:.75rem;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .toggle-track{width:30px; height:16px; border-radius:999px; background:var(--line); position:relative;}
+  .toggle-thumb{width:12px; height:12px; border-radius:50%; background:var(--accent); position:absolute; top:2px; left:2px; transition:left .25s ease;}
+  [data-theme="light"] .toggle-thumb{left:16px;}
+
+  .hero{display:grid; grid-template-columns:1fr; gap:2.5rem; padding:4rem 1.5rem 3rem; max-width:1080px; margin:0 auto;}
+  .eyebrow{color:var(--accent-2); font-size:.85rem; margin-bottom:1rem;}
+  .hero h1{font-size:clamp(1.9rem, 5vw + 1rem, 3.2rem); line-height:1.15; margin-bottom:1.25rem;}
+  .lede{color:var(--ink-dim); max-width:34ch; margin-bottom:1.75rem;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:.9rem;}
+  .btn{padding:.7rem 1.3rem; border-radius:8px; font-size:.9rem; font-family:'JetBrains Mono',monospace;}
+  .btn-primary{background:var(--accent); color:var(--bg);}
+  .btn-ghost{border:1px solid var(--line);}
+
+  .hero-panel{background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:1.5rem; overflow:auto;}
+  .code-snippet{font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--ink-dim); white-space:pre;}
+  .code-snippet .kw{color:var(--accent-2);}
+  .code-snippet .val{color:var(--accent);}
+
+  .about, .skills, .projects{padding:3.5rem 1.5rem; max-width:1080px; margin:0 auto;}
+  .about-grid{display:flex; flex-direction:column; gap:1.75rem;}
+  .avatar{
+    width:64px; height:64px; border-radius:14px; background:var(--accent);
+    color:var(--bg); display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-weight:700; flex-shrink:0;
+  }
+  .bio p{color:var(--ink-dim); max-width:60ch; margin-bottom:1rem;}
+  .meta-list{display:flex; flex-direction:column; gap:.4rem; font-size:.85rem;}
+  .meta-list span{color:var(--comment); font-family:'JetBrains Mono',monospace; margin-right:.5rem;}
+
+  .skills-grid{display:grid; grid-template-columns:1fr; gap:1.1rem;}
+  .skill-card{background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:1.25rem;}
+  .skill-card h3{font-size:.95rem; margin-bottom:.5rem;}
+  .skill-card p{color:var(--ink-dim); font-size:.85rem;}
+
+  .projects-grid{display:grid; grid-template-columns:1fr; gap:1.1rem;}
+  .project-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:12px;
+    padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; gap:1rem;
+  }
+  .project-featured{padding:2rem;}
+  .project-tags{display:flex; flex-wrap:wrap; gap:.5rem; font-size:.7rem; color:var(--accent-2);}
+  .project-card h3{font-size:1.1rem; margin:.5rem 0;}
+  .project-card p{color:var(--ink-dim); font-size:.9rem;}
+  .project-link{font-family:'JetBrains Mono',monospace; font-size:.8rem; color:var(--accent);}
+
+  .site-footer{padding:3rem 1.5rem 4rem; max-width:1080px; margin:0 auto; border-top:1px solid var(--line);}
+  .footer-row{display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.5rem; margin-bottom:1.5rem;}
+  .footer-links{display:flex; gap:1.5rem; font-family:'JetBrains Mono',monospace; font-size:.85rem; color:var(--ink-dim);}
+  .footer-links a:hover{color:var(--accent);}
+  .footer-meta{font-size:.75rem; color:var(--comment);}
+
+  @media (min-width:600px){
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .about-grid{flex-direction:row; align-items:flex-start;}
+  }
+  @media (min-width:768px){
+    .projects-grid{
+      grid-template-columns:2fr 1fr; grid-template-areas:"featured a" "featured b";
+    }
+    .project-featured{grid-area:featured;}
+  }
+  @media (min-width:900px){
+    .primary-nav{display:flex;}
+    .hero{grid-template-columns:1.1fr .9fr; align-items:center; padding-top:5.5rem;}
+    header::before,section::before,footer::before{display:block;}
+    .about, .skills, .projects, .site-footer{padding-left:3.5rem;}
+  }
+  @media (min-width:1024px){
+    .skills-grid{grid-template-columns:repeat(3,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand"><span class="brand-mark">&lt;/&gt;</span> Asha Verma</div>
+  <nav class="primary-nav">
+    <a href="#about">about</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#contact">contact</a>
+  </nav>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    <span id="themeLabel">dark</span>
+  </button>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero-text">
+      <p class="eyebrow">// frontend developer</p>
+      <h1>Interfaces that hold their shape at every screen size.</h1>
+      <p class="lede">I turn semantic markup into responsive, accessible layouts using modern CSS3 — Grid, Flexbox, custom properties, and fluid type.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">view projects</a>
+        <a class="btn btn-ghost" href="#contact">get in touch</a>
+      </div>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <pre class="code-snippet"><code><span class="kw">:root</span> {
+  --bg: <span class="val">#0b0e14</span>;
+  --accent: <span class="val">#f2a65a</span>;
+}
+
+<span class="kw">.layout</span> {
+  display: <span class="val">grid</span>;
+  grid-template-columns: <span class="val">1fr 1fr</span>;
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title"><span>// </span>about</h2>
+    <div class="about-grid">
+      <div class="avatar" aria-hidden="true">AV</div>
+      <div class="bio">
+        <p>Four years building production front ends, with a focus on layouts that don't break the moment someone resizes a browser window.</p>
+        <ul class="meta-list">
+          <li><span>based in</span>Bengaluru, India</li>
+          <li><span>focus</span>responsive front-end architecture</li>
+          <li><span>currently</span>open to freelance work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 class="section-title"><span>// </span>skills</h2>
+    <div class="skills-grid">
+      <article class="skill-card"><h3>CSS Grid</h3><p>Two-dimensional layouts with named areas instead of nested div soup.</p></article>
+      <article class="skill-card"><h3>Flexbox</h3><p>One-dimensional alignment for navs, cards, and component internals.</p></article>
+      <article class="skill-card"><h3>Responsive Type</h3><p>clamp() and fluid scales instead of a wall of media queries.</p></article>
+      <article class="skill-card"><h3>Custom Properties</h3><p>Themeable design tokens that swap at the root, not per component.</p></article>
+      <article class="skill-card"><h3>Mobile-First</h3><p>Base styles for small screens, enhancements layered on with min-width.</p></article>
+      <article class="skill-card"><h3>Accessibility</h3><p>Visible focus states, semantic landmarks, sufficient contrast in both themes.</p></article>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title"><span>// </span>projects</h2>
+    <div class="projects-grid">
+      <article class="project-card project-featured">
+        <div class="project-tags"><span>grid</span><span>variables</span></div>
+        <div>
+          <h3>Modular Dashboard</h3>
+          <p>An admin layout built entirely with grid-template-areas, so the same markup reflows from a single mobile column into a full sidebar-plus-panels desktop view.</p>
+        </div>
+        <a class="project-link" href="#">view case study →</a>
+      </article>
+      <article class="project-card">
+        <div class="project-tags"><span>flexbox</span></div>
+        <div><h3>Component Library</h3><p>A set of reusable cards and nav patterns aligned with flexbox.</p></div>
+        <a class="project-link" href="#">view →</a>
+      </article>
+      <article class="project-card">
+        <div class="project-tags"><span>theming</span></div>
+        <div><h3>Theme Engine</h3><p>Light/dark switching driven entirely by CSS custom properties.</p></div>
+        <a class="project-link" href="#">view →</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <h2 class="section-title"><span>// </span>contact</h2>
+  <div class="footer-row">
+    <p>Let's build something resilient together.</p>
+    <div class="footer-links">
+      <a href="mailto:hello@example.com">email</a>
+      <a href="#">github</a>
+      <a href="#">linkedin</a>
+    </div>
+  </div>
+  <p class="footer-meta">Built with semantic HTML5, CSS Grid, Flexbox, and custom properties.</p>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const label = document.getElementById('themeLabel');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    label.textContent = next;
+  });
+</script>
+</body>
+</html>
